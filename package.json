@@ -1,0 +1,29 @@
+{
+  "name": "ark-ssh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node scripts/bundle-worker.mjs",
+    "build": "npm run bundle && wrangler deploy --dry-run --outdir dist-dry",
+    "ci": "npm run typecheck && npm test && npm run build",
+    "deploy": "npm run bundle && wrangler deploy",
+    "dev": "npm run bundle && wrangler dev",
+    "postinstall": "patch-package",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260708.1",
+    "@types/node": "^25.9.3",
+    "@types/ssh2": "^1.15.5",
+    "esbuild": "^0.27.1",
+    "patch-package": "^8.0.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "wrangler": "^4.110.0"
+  }
+}
